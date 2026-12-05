@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "1.7.3",
-  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.7.3/app.apk",
-  "notes": "المعاينة طلعت لفوق وبقت أكبر، وشيلنا الفراغ اللي فوق اسم التطبيق. وكمان التحديث بينزل جوه التطبيق بشريط تقدم وبعدها بيطلب التثبيت."
+  "versionCode": 12,
+  "versionName": "1.7.4",
+  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.7.4/app.apk",
+  "notes": "اصلاح التثبيت: بعد ما التحديث ينزل، شاشة التثبيت بتاعت أندرويد بتفتح لوحدها. ولو التطبيق مش مسموح له يثبّت، بيوديك على الإعدادات وترجع تضغط تثبيت التحديث."
 }
