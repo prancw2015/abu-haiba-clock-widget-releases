@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.7.1",
-  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.7.1/app.apk",
-  "notes": "اصلاح رسالة اللينك بعد تسجيل الدخول، وتكبير مساحة المعاينة في الاعدادات."
+  "versionCode": 10,
+  "versionName": "1.7.2",
+  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.7.2/app.apk",
+  "notes": "التحديث بينزل جوه التطبيق بشريط بيوضح مرحلة التنزيل، وبعدها بيطلب التثبيت. وكمان اصلاح رسالة اللينك بعد تسجيل الدخول وتكبير مساحة المعاينة."
 }
