@@ -1,5 +1,5 @@
 ################################################################################
-# Rebuilds the signed 1.7.2 APK from base64 chunks stored in this repo and
+# Rebuilds the signed 1.7.3 APK from base64 chunks stored in this repo and
 # publishes it as a GitHub release asset. Each chunk carries leading spaces so
 # a lossy editor paste can only damage padding, never base64 data.
 name: publish-apk
@@ -40,17 +40,17 @@ jobs:
           base64 -d all.b64 > app.apk
           echo "apk size=$(wc -c < app.apk)"
           sha256sum app.apk
-          echo "6f2fddef299380602deb95ebd180bce2bddb5757f0c0d35f58580183ff579847  app.apk" | sha256sum -c -
+          echo "878b7bb915c3e2a02ddffb20e983399454c4718b9eff730625d59d7fc7994b4c  app.apk" | sha256sum -c -
       - name: create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release delete v1.7.2 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
-          gh release create v1.7.2 "app.apk#ABU-HAIBA-CLOCK-v1.7.2.apk" --repo "$GITHUB_REPOSITORY" --title "ABU HAIBA CLOCK 1.7.2" --notes "1.7.2: the update downloads inside the app with a progress bar, then asks to install."
+          gh release delete v1.7.3 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create v1.7.3 "app.apk#ABU-HAIBA-CLOCK-v1.7.3.apk" --repo "$GITHUB_REPOSITORY" --title "ABU HAIBA CLOCK 1.7.3" --notes "1.7.3: preview area moved to the top and made bigger, no empty gap above the title."
           for k in 1 2 3 4 5 6; do
             sleep 5
-            if curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.7.2/app.apk" -o check.apk; then
+            if curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.7.3/app.apk" -o check.apk; then
               sha256sum check.apk
               cmp app.apk check.apk && echo "asset matches" && exit 0
             fi
