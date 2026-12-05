@@ -1,9 +1,0 @@
-{
-  "app": "ABU HAIBA Clock Widget",
-  "package": "com.mrabuhaiba.clockwidget",
-  "version": "1.0-experimental",
-  "status": "EXPERIMENTAL. Tested only in an Android emulator and a Robolectric harness. Not yet tested on a real phone home screen. Minute updates use exact alarms with an inexact fallback; background behavior depends on the device and is not guaranteed.",
-  "apk": "ABU-HAIBA-ClockWidget-v1.0-experimental.apk",
-  "sha256": "5544f27af2093e99df1a51bccec1f02a5ac38855f77bd3621c0f14ddb08844c8",
-  "minSdk": 26
-}
