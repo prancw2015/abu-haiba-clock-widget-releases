@@ -36,17 +36,17 @@ jobs:
           base64 -d all.b64 > app.apk
           echo "apk size=$(wc -c < app.apk)"
           sha256sum app.apk
-          echo "32550dd78f0ab2a05424b6b07bc6ef0d5bf06d07bd3e18452039db48c9c9521f app.apk" | sha256sum -c -
+          echo "8edf0212965136e41d957b070b918b61dff293becf7941e46254ec3264378587 app.apk" | sha256sum -c -
       - name: create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release delete v1.8.1 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
-          gh release create v1.8.1 "app.apk#ABU-HAIBA-CLOCK-v1.8.1.apk" --repo "$GITHUB_REPOSITORY" --title "ABU HAIBA CLOCK 1.8.1" --notes "1.8.1: the new app screen (Design / Cards / Settings), big preview that shrinks on scroll, no preview on Settings, save button, exit confirmation, edge-to-edge, compact rows and swatches, the black tall-condensed theme with a readable next-prayer tile, lock-screen category on the medium and small widgets."
+          gh release delete v1.8.2 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create v1.8.2 "app.apk#ABU-HAIBA-CLOCK-v1.8.2.apk" --repo "$GITHUB_REPOSITORY" --title "ABU HAIBA CLOCK 1.8.2" --notes "1.8.2: save button in the top bar, shown only while there are unsaved changes; bottom save bar removed; fixed large preview on Design and Cards; card sheet fixed inside the page; preview freeze on scroll fixed; no jump to top after a theme tap; export no longer commits unsaved changes; imports that hide every card are rejected; save errors are shown; the prayer method and offsets are written in plain words; high latitudes report prayer times as unavailable."
           for k in 1 2 3 4 5 6; do
             sleep 5
-            if curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.8.1/app.apk" -o check.apk; then
+            if curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.8.2/app.apk" -o check.apk; then
               sha256sum check.apk
               cmp app.apk check.apk && echo "asset matches" && exit 0
             fi
