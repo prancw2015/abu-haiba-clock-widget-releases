@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "1.7.4",
-  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.7.4/app.apk",
-  "notes": "اصلاح التثبيت: بعد ما التحديث ينزل، شاشة التثبيت بتاعت أندرويد بتفتح لوحدها. ولو التطبيق مش مسموح له يثبّت، بيوديك على الإعدادات وترجع تضغط تثبيت التحديث."
+  "versionCode": 13,
+  "versionName": "1.8.0",
+  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.8.0/app.apk",
+  "notes": "شاشة جديدة: التصميم والبطاقات والإعدادات، معاينة كبيرة تصغر مع التمرير، حفظ الإعدادات، ثيم أسود مطوّل، وويدجت على شاشة القفل."
 }
