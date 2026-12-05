@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "1.8.1",
-  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.8.1/app.apk",
-  "notes": "شاشة جديدة: التصميم والبطاقات والإعدادات، معاينة كبيرة تصغر مع التمرير، حفظ الإعدادات، ثيم أسود مطوّل، وويدجت على شاشة القفل."
+  "versionCode": 15,
+  "versionName": "1.8.2",
+  "apkUrl": "https://github.com/prancw2015/abu-haiba-clock-widget-releases/releases/download/v1.8.2/app.apk",
+  "notes": "1.8.2: زرار الحفظ بقى فوق في الشريط العلوي باسم «حفظ»، والشريط اللي تحت اتشال. القايمة السفلية للكروت بقت أصغر، والمعاينة ثابتة وكبيرة في التصميم والبطاقات. اتصلح تجمّد المعاينة وهو بتتمرر."
 }
