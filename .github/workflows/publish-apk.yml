@@ -1,7 +1,7 @@
 ################################################################################
-# Publishes the signed 1.7.1 APK as a GitHub release asset.
-# The APK arrives as base64 text parts in the emulator-tests repo; parts 04-10
-# were stored without their first 16 characters, so those are re-attached here.
+# Rebuilds the signed 1.7.1 APK from base64 chunks stored in this repo and
+# publishes it as a GitHub release asset. Each chunk file carries leading
+# spaces so a lossy editor paste can only damage padding, never base64 data.
 name: publish-apk
 on:
   workflow_dispatch:
@@ -14,31 +14,24 @@ jobs:
       - name: assemble and verify
         run: |
           set -euo pipefail
-          BASE="https://raw.githubusercontent.com/prancw2015/abu-haiba-clock-emulator-tests/main/apk/apk"
+          BASE="https://raw.githubusercontent.com/prancw2015/abu-haiba-clock-widget-releases/main"
           : > all.b64
           add() {
-            n="$1"; fix="$2"; want="$3"
-            curl -fsSL "$BASE/apk_part$n.b64" -o "p$n.raw"
-            tr -d '[:space:]' < "p$n.raw" > "p$n.b64"
-            got=$(wc -c < "p$n.b64")
-            echo "part$n stripped=$got expected=$want"
-            if [ "$got" != "$want" ]; then echo "PART $n LENGTH MISMATCH"; exit 1; fi
-            printf '%s' "$fix" > "f$n.b64"
-            cat "p$n.b64" >> "f$n.b64"
-            cat "f$n.b64" >> all.b64
+            i="$1"; want="$2"
+            curl -fsSL "$BASE/apk/apk_c$i.b64" -o "c$i.raw"
+            tr -d '[:space:]' < "c$i.raw" > "c$i.b64"
+            got=$(wc -c < "c$i.b64")
+            echo "chunk $i len=$got want=$want"
+            if [ "$got" != "$want" ]; then echo "CHUNK $i MISMATCH"; exit 1; fi
+            cat "c$i.b64" >> all.b64
           }
-          add 00 "" 235828
-          add 01 "" 235828
-          add 02 "" 235828
-          add 03 "" 235752
-          add 04 "RJmoo+c81OHoeVwG" 235812
-          add 05 "IF09vb3dXd3dPRRR" 235812
-          add 06 "Ok9FZW5GfeRRvXFo" 235736
-          add 07 "RBtBtVehuMuIZ63h" 235812
-          add 08 "nJouYqFAEBVoDDHK" 235812
-          add 09 "toDj3DrhP8jzT155" 235812
-          add 10 "Z8XNO1TO18I7ZKR3" 235724
-          echo "total b64 chars=$(wc -c < all.b64)"
+          add 00 471656
+          add 01 471580
+          add 02 471656
+          add 03 471580
+          add 04 471656
+          add 05 235740
+          echo "total b64=$(wc -c < all.b64)"
           base64 -d all.b64 > app.apk
           echo "apk size=$(wc -c < app.apk)"
           sha256sum app.apk
